@@ -72,17 +72,17 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
     const isGenerateDisabled = isLoading || (!prompt.trim() && !imageFile);
 
     return (
-        <div className="bg-gray-800 rounded-xl p-6 flex flex-col space-y-6 shadow-lg h-full">
+        <div className="bg-white rounded-xl p-6 flex flex-col space-y-6 border border-gray-200 h-full">
             <div className="relative text-center">
-                <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-500">
+                <h1 className="text-2xl font-bold text-gray-800">
                     AI 界面生成器
                 </h1>
-                <p className="text-gray-400 mt-1 text-sm">
+                <p className="text-gray-500 mt-1 text-sm">
                     输入需求或上传截图，让 AI 为您创造界面
                 </p>
                 <button 
                     onClick={onApiKeyClick}
-                    className="absolute top-1/2 right-0 -translate-y-1/2 p-2 rounded-full text-gray-400 hover:bg-gray-700 hover:text-white transition-colors"
+                    className="absolute top-1/2 right-0 -translate-y-1/2 p-2 rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition-colors"
                     aria-label="设置 API Key"
                     title="设置 API Key"
                 >
@@ -90,7 +90,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                 </button>
             </div>
             <div className="flex-grow flex flex-col">
-                <label htmlFor="prompt-input" className="text-lg font-semibold text-gray-300 mb-2">
+                <label htmlFor="prompt-input" className="text-lg font-semibold text-gray-700 mb-2">
                     需求描述
                 </label>
                 <textarea
@@ -98,19 +98,18 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                     value={prompt}
                     onChange={(e) => setPrompt(e.target.value)}
                     placeholder="例如：一个带有渐变背景、logo、用户名和密码输入框以及一个“登录”按钮的登录页面。"
-                    className="w-full flex-grow bg-gray-900 border border-gray-700 rounded-md p-3 text-gray-200 placeholder-gray-500 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 resize-none"
-                    rows={8}
+                    className="w-full flex-grow bg-white border border-gray-300 rounded-md p-3 text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200 resize-none"
                 />
             </div>
             
             <div className="space-y-3">
-                <label className="text-lg font-semibold text-gray-300">
+                <label className="text-lg font-semibold text-gray-700">
                     上传截图 (可选)
                 </label>
                 {!imageFile ? (
                     <button
                         onClick={() => fileInputRef.current?.click()}
-                        className="w-full flex flex-col items-center justify-center border-2 border-dashed border-gray-600 rounded-md p-6 text-gray-400 hover:border-indigo-500 hover:text-indigo-400 transition duration-200"
+                        className="w-full flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-md p-6 text-gray-500 hover:border-blue-500 hover:text-blue-500 transition duration-200"
                     >
                         <ImageIcon className="w-8 h-8 mb-2" />
                         <span>点击、拖拽或粘贴图片到此</span>
@@ -123,7 +122,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                         />
                     </button>
                 ) : (
-                    <div className="relative w-full p-2 border border-gray-600 rounded-md bg-gray-900">
+                    <div className="relative w-full p-2 border border-gray-200 rounded-md bg-gray-50">
                         <img
                             src={URL.createObjectURL(imageFile)}
                             alt="Preview"
@@ -131,7 +130,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                         />
                         <button
                             onClick={handleImageRemove}
-                            className="absolute top-2 right-2 p-1.5 bg-gray-800 rounded-full text-gray-400 hover:bg-red-500 hover:text-white transition-all duration-200"
+                            className="absolute top-2 right-2 p-1.5 bg-white rounded-full text-gray-500 hover:bg-red-500 hover:text-white transition-all duration-200 shadow"
                         >
                             <TrashIcon className="w-4 h-4" />
                         </button>
@@ -140,12 +139,12 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             </div>
             
             <div>
-                {error && <p className="text-red-400 text-sm mb-3">{error}</p>}
+                {error && <p className="text-red-600 text-sm mb-3">{error}</p>}
                 <div className="flex items-center gap-3">
                     <button
                         onClick={onGenerate}
                         disabled={isGenerateDisabled}
-                        className="w-full flex items-center justify-center bg-indigo-600 text-white font-bold py-3 px-4 rounded-md hover:bg-indigo-700 disabled:bg-gray-600 disabled:cursor-not-allowed transition duration-200"
+                        className="w-full flex items-center justify-center bg-blue-600 text-white font-bold py-3 px-4 rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition duration-200"
                     >
                         {isLoading ? (
                             <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -162,7 +161,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                         disabled={isLoading}
                         aria-label="重新开始"
                         title="重新开始"
-                        className="flex-shrink-0 p-3 bg-gray-700 text-gray-300 rounded-md hover:bg-gray-600 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition duration-200"
+                        className="flex-shrink-0 p-3 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition duration-200"
                     >
                         <RestartIcon className="w-5 h-5" />
                     </button>

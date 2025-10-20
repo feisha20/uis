@@ -42,12 +42,12 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({ htmlContent, isLoadi
     }, []);
 
     return (
-        <div ref={previewRef} className="bg-gray-800 rounded-xl shadow-lg flex flex-col h-full overflow-hidden">
-            <div className="bg-gray-700 px-4 py-2 text-sm font-medium text-gray-300 border-b border-gray-600 flex justify-between items-center">
+        <div ref={previewRef} className="bg-white rounded-xl border border-gray-200 flex flex-col h-full overflow-hidden">
+            <div className="bg-gray-50 px-4 py-2 text-sm font-medium text-gray-600 border-b border-gray-200 flex justify-between items-center">
                 <span>预览</span>
                 <button
                     onClick={handleToggleFullScreen}
-                    className="p-1 rounded-full text-gray-400 hover:bg-gray-600 hover:text-white transition-colors"
+                    className="p-1 rounded-full text-gray-500 hover:bg-gray-200 hover:text-gray-800 transition-colors"
                     aria-label={isFullScreen ? "退出全屏" : "全屏预览"}
                     title={isFullScreen ? "退出全屏" : "全屏预览"}
                 >
@@ -61,7 +61,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({ htmlContent, isLoadi
             <div className="flex-grow bg-white relative">
                 {isLoading && (
                      <Placeholder>
-                         <svg className="animate-spin h-8 w-8 text-indigo-400 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                         <svg className="animate-spin h-8 w-8 text-blue-500 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
