@@ -1,0 +1,5 @@
+{
+  "name": "AI 界面生成器",
+  "description": "一个可以根据您的文字需求或设计截图，利用 AI 自动生成前端界面代码并实时预览的应用。",
+  "requestFramePermissions": []
+}
