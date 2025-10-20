@@ -63,7 +63,7 @@ const App: React.FC = () => {
 
     return (
         <div className="min-h-screen bg-gray-900 text-white font-sans flex flex-col">
-            <Header onApiKeyClick={() => setIsApiKeyModalOpen(true)} />
+            <Header />
             <main className="flex-grow grid grid-cols-1 md:grid-cols-4 gap-4 p-4 lg:p-6">
                 <div className="md:col-span-1">
                     <ControlPanel
@@ -75,6 +75,7 @@ const App: React.FC = () => {
                         onRestart={handleRestart}
                         isLoading={isLoading}
                         error={error}
+                        onApiKeyClick={() => setIsApiKeyModalOpen(true)}
                     />
                 </div>
                 <div className="md:col-span-3">

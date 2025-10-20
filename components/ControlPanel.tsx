@@ -3,6 +3,7 @@ import { ImageIcon } from './icons/ImageIcon';
 import { MagicWandIcon } from './icons/MagicWandIcon';
 import { TrashIcon } from './icons/TrashIcon';
 import { RestartIcon } from './icons/RestartIcon';
+import { KeyIcon } from './icons/KeyIcon';
 
 interface ControlPanelProps {
     prompt: string;
@@ -13,6 +14,7 @@ interface ControlPanelProps {
     onRestart: () => void;
     isLoading: boolean;
     error: string | null;
+    onApiKeyClick: () => void;
 }
 
 export const ControlPanel: React.FC<ControlPanelProps> = ({
@@ -24,6 +26,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
     onRestart,
     isLoading,
     error,
+    onApiKeyClick,
 }) => {
     const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -70,6 +73,22 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
 
     return (
         <div className="bg-gray-800 rounded-xl p-6 flex flex-col space-y-6 shadow-lg h-full">
+            <div className="relative text-center">
+                <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-500">
+                    AI 界面生成器
+                </h1>
+                <p className="text-gray-400 mt-1 text-sm">
+                    输入需求或上传截图，让 AI 为您创造界面
+                </p>
+                <button 
+                    onClick={onApiKeyClick}
+                    className="absolute top-1/2 right-0 -translate-y-1/2 p-2 rounded-full text-gray-400 hover:bg-gray-700 hover:text-white transition-colors"
+                    aria-label="设置 API Key"
+                    title="设置 API Key"
+                >
+                    <KeyIcon className="w-6 h-6" />
+                </button>
+            </div>
             <div className="flex-grow flex flex-col">
                 <label htmlFor="prompt-input" className="text-lg font-semibold text-gray-300 mb-2">
                     需求描述
